@@ -1,0 +1,16 @@
+# Local/generated files
+tmp/
+outputs/
+
+# OS/editor noise
+.DS_Store
+*.log
+
+# Earlier unrelated prototype assets in this workspace
+assets/bachelorette-theme.jpg
+assets/confetti-stripe.svg
+assets/ring-mark.svg
+assets/tinder-game/
+
+# Extracted PDF experiments; the app uses linked CMS printables instead.
+assets/printables/

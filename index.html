@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiddom K-2 IM Centers Prototype</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css?v=stable-artifacts-1" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="m15.2 8.8-1.9 4.5-4.5 1.9 1.9-4.5 4.5-1.9Z"></path>
+      </symbol>
+      <symbol id="icon-wand" viewBox="0 0 24 24">
+        <path d="m14 4 6 6"></path>
+        <path d="m5 19 9-9"></path>
+        <path d="m12 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"></path>
+        <path d="M5 3v4"></path>
+        <path d="M3 5h4"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m20 6-11 11-5-5"></path>
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"></path>
+        <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"></path>
+      </symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16"></path>
+        <path d="M7 12h10"></path>
+        <path d="M10 19h4"></path>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+        <rect x="2" y="2" width="13" height="13" rx="2"></rect>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </symbol>
+      <symbol id="icon-printer" viewBox="0 0 24 24">
+        <path d="M6 9V3h12v6"></path>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 14h12v7H6z"></path>
+      </symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24">
+        <path d="m21 8-9-5-9 5 9 5 9-5Z"></path>
+        <path d="M3 8v8l9 5 9-5V8"></path>
+        <path d="M12 13v8"></path>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 0 1-15.3 6.4"></path>
+        <path d="M3 12A9 9 0 0 1 18.3 5.6"></path>
+        <path d="M3 21v-6h6"></path>
+        <path d="M21 3v6h-6"></path>
+      </symbol>
+      <symbol id="icon-file-text" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+        <path d="M14 2v6h6"></path>
+        <path d="M8 13h8"></path>
+        <path d="M8 17h6"></path>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7"></path>
+        <path d="M19 12H5"></path>
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="m3 11 9-8 9 8"></path>
+        <path d="M5 10v10h14V10"></path>
+        <path d="M9 20v-6h6v6"></path>
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+        <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+      </symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M4 4v15.5A2.5 2.5 0 0 1 6.5 17H20V4Z"></path>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </symbol>
+      <symbol id="icon-chevrons" viewBox="0 0 24 24">
+        <path d="m7 10 5 5 5-5"></path>
+      </symbol>
+    </svg>
+
+    <div class="app-shell single-app">
+      <aside class="sidebar" aria-label="Prototype context">
+        <div class="brand-mark" aria-label="Kiddom">K</div>
+        <nav class="rail-nav" aria-label="Kiddom navigation">
+          <button class="rail-button" type="button" aria-label="Notifications" title="Notifications">
+            <svg aria-hidden="true"><use href="#icon-bell"></use></svg>
+          </button>
+          <button class="rail-button" type="button" aria-label="Home" title="Home">
+            <svg aria-hidden="true"><use href="#icon-home"></use></svg>
+          </button>
+          <button class="rail-button is-active" type="button" aria-label="Curriculum" title="Curriculum">
+            <svg aria-hidden="true"><use href="#icon-book"></use></svg>
+          </button>
+        </nav>
+        <div class="rail-footer" aria-label="Loaded resources">
+          <span class="user-dot" aria-hidden="true"></span>
+          <strong id="coverageMini">0 resources loaded</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="back-button" type="button" aria-label="Back" title="Back">
+              <svg aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+            </button>
+            <strong id="topbarCourseName">Kiddom IM® v.360 Kindergarten</strong>
+            <span class="topbar-crumb">Centers</span>
+            <span class="topbar-crumb">Teacher view</span>
+          </div>
+          <div class="topbar-search" aria-label="Curriculum search">
+            <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+            <span id="topbarSearchLabel">Search Kiddom IM® v.360 Kindergarten</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="resetPrototype" type="button" aria-label="Reset prototype data" title="Reset prototype data">
+              <svg aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            </button>
+            <button class="action-button primary" id="copyPrepList" type="button">
+              <svg aria-hidden="true"><use href="#icon-copy"></use></svg>
+              Copy prep list
+            </button>
+          </div>
+        </header>
+
+        <section class="kiddom-hero" aria-labelledby="teacherTitle">
+          <div class="hero-badge" aria-hidden="true">
+            <svg><use href="#icon-compass"></use></svg>
+          </div>
+          <div>
+            <p id="heroCourseName">Kiddom IM® v.360 Kindergarten</p>
+            <h2>Centers Materials</h2>
+          </div>
+        </section>
+
+        <nav class="curriculum-tabs" aria-label="Curriculum view">
+          <button class="is-active" type="button">Contents</button>
+          <button type="button">Overview</button>
+        </nav>
+
+        <section class="view is-active" aria-labelledby="teacherTitle">
+          <div class="view-header">
+            <div>
+              <p class="microcopy">Centers materials and resources</p>
+              <h3 id="teacherTitle">Grade K centers</h3>
+            </div>
+            <div class="context-strip" id="contextStrip"></div>
+          </div>
+
+          <section class="control-band resource-controls" aria-label="Teacher page controls">
+            <label>
+              <span>Course</span>
+              <select id="courseSelect"></select>
+            </label>
+            <label>
+              <span>Unit</span>
+              <select id="unitSelect"></select>
+            </label>
+            <label>
+              <span>View</span>
+              <select id="viewSelect">
+                <option value="all">All materials</option>
+                <option value="teacher">Teacher prep</option>
+                <option value="student">Student-facing</option>
+                <option value="print">Print/copy</option>
+              </select>
+            </label>
+            <label>
+              <span>Material type</span>
+              <select id="materialTypeSelect"></select>
+            </label>
+            <label class="search-field">
+              <span>Search</span>
+              <input id="resourceSearch" type="search" placeholder="Center, printable, direction, location" />
+            </label>
+            <label>
+              <span>Students</span>
+              <input id="studentCountInput" type="number" min="1" max="40" step="1" />
+            </label>
+            <button class="action-button" id="generateTeacherPage" type="button">
+              <svg aria-hidden="true"><use href="#icon-wand"></use></svg>
+              Refresh
+            </button>
+          </section>
+
+          <div class="teacher-layout material-workspace">
+            <section class="teacher-page" aria-label="Generated centers navigation page">
+              <div class="generated-page-header">
+                <div>
+                  <p class="microcopy" id="pageBreadcrumb">Course / Unit / Lesson</p>
+                  <h3 id="pageTitle">Center materials</h3>
+                </div>
+                <span class="readiness-pill" id="pageReadiness">Ready</span>
+              </div>
+
+              <div class="teacher-summary" id="teacherSummary"></div>
+              <div class="unit-tab-row" aria-label="Unit center filters">
+                <div class="unit-tabs" id="unitTabs"></div>
+                <button class="action-button" id="queueUnitForPrep" type="button">
+                  <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+                  Queue unit for prep
+                </button>
+              </div>
+              <section class="lesson-map" id="lessonMap" aria-label="Center material bundles"></section>
+            </section>
+
+            <aside class="teacher-rail" aria-label="Teacher support">
+              <section class="support-panel">
+                <div class="panel-title">
+                  <svg aria-hidden="true"><use href="#icon-printer"></use></svg>
+                  Print queue
+                </div>
+                <div id="copyQueue"></div>
+              </section>
+
+              <section class="support-panel">
+                <div class="panel-title">
+                  <svg aria-hidden="true"><use href="#icon-box"></use></svg>
+                  Materials needed
+                </div>
+                <div id="commonItems"></div>
+              </section>
+
+              <section class="support-panel">
+                <div class="panel-title">
+                  <svg aria-hidden="true"><use href="#icon-link"></use></svg>
+                  Resource index
+                </div>
+                <div id="resourceIndex"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="centerModal" hidden>
+      <section class="center-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-header">
+          <div>
+            <p class="microcopy" id="modalBreadcrumb">Center overview</p>
+            <h3 id="modalTitle">Center overview</h3>
+          </div>
+          <div class="modal-actions">
+            <button class="action-button" id="printCenterOverview" type="button">
+              <svg aria-hidden="true"><use href="#icon-printer"></use></svg>
+              Print overview
+            </button>
+            <button class="action-button quiet" id="closeCenterModal" type="button" aria-label="Close center overview" title="Close">
+              <svg aria-hidden="true"><use href="#icon-x"></use></svg>
+              Close
+            </button>
+          </div>
+        </header>
+        <div class="modal-body" id="modalBody"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./k-bom-data.js?v=stable-artifacts-1"></script>
+    <script src="./center-artifacts.js?v=stable-artifacts-1"></script>
+    <script src="./app.js?v=stable-artifacts-1" defer></script>
+  </body>
+</html>
